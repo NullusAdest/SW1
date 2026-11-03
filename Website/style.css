@@ -1,0 +1,33 @@
+body {
+	background-color: #E0E0E0;
+	font-family: sans-serif;
+}
+
+header {
+	font-style: bold;
+}
+
+.centered {
+	display: flex;
+	justify-content: center;
+	gap: 70px;
+}
+
+.game {
+	font-size: 30px;
+	background-color: cyan;
+}
+
+.home {
+	background-color: blue;
+	color: white;
+}
+
+h2 {
+	text-decoration: underline;
+}
+
+
+button {
+	box-shadow: 5px 7px;
+}
