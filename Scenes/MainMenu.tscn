@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://bfu4d3dtap0ij"]
+
+[ext_resource type="Script" uid="uid://t6dcll5df5qs" path="res://Script/main_menu.gd" id="1_tt5f1"]
+[ext_resource type="PackedScene" uid="uid://dqixyw1hd7xki" path="res://Scenes/Fade_transitions.tscn" id="2_853f1"]
+
+[node name="MainMenu" type="Control" unique_id=1466210018]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_tt5f1")
+
+[node name="MenuButton" type="MenuButton" parent="." unique_id=2026913191]
+layout_mode = 0
+offset_right = 1154.0
+offset_bottom = 644.0
+
+[node name="Start" type="Button" parent="MenuButton" unique_id=1215504240]
+layout_mode = 0
+offset_left = 394.0
+offset_top = 150.0
+offset_right = 764.0
+offset_bottom = 216.0
+text = "Start"
+
+[node name="Settings" type="Button" parent="MenuButton" unique_id=777727909]
+layout_mode = 0
+offset_left = 394.0
+offset_top = 258.0
+offset_right = 764.0
+offset_bottom = 324.0
+text = "Settings"
+
+[node name="Quit" type="Button" parent="MenuButton" unique_id=603269838]
+layout_mode = 0
+offset_left = 394.0
+offset_top = 350.0
+offset_right = 764.0
+offset_bottom = 416.0
+text = "Quit"
+
+[node name="Fade_transitions" parent="." unique_id=1275962224 instance=ExtResource("2_853f1")]
+
+[connection signal="pressed" from="MenuButton/Start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="MenuButton/Settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="MenuButton/Quit" to="." method="_on_quit_pressed"]
+[connection signal="Timeout" from="Fade_transitions" to="." method="_on_fade_timer_timeout"]
