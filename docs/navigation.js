@@ -30,7 +30,8 @@ function addSharedLayout() {
 		createNavigationLink("Home", "index.html"),
 		createNavigationLink("Design Documents", "docs/design_docs.html"),
 		createNavigationLink("Bibliography", "docs/bibliography.html"),
-		createNavigationLink("Contact Us", "docs/contact_info.html")
+		createNavigationLink("Contact Us", "docs/contact_info.html"),
+		createNavigationLink("Github Repository", "https://github.com/NullusAdest/SW1")
 	);
 	navigation.append(links);
 	sidebar.append(navigation);
