@@ -15,6 +15,16 @@ run/main_scene="uid://bfu4d3dtap0ij"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
+[autoload]
+
+MainExecutor="*uid://dl1t4invl7nrl"
+SettingsManager="*uid://0ftknt1wc6ye"
+GameManager="*uid://dh50fekltrfbc"
+GameStateManager="*uid://bwoi4gmgofbjk"
+LevelManager="*uid://dls8440q0v378"
+MathProblemManager="*uid://dsbnjkgbx3th2"
+ScoreManager="*uid://cphx7lv1xtpo8"
+
 [display]
 
 window/stretch/mode="canvas_items"
