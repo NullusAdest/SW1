@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cvutqxrqom1y8"]
+
+[ext_resource type="Script" uid="uid://dippvwc56blai" path="res://Script/Helpers/orb_spawner.gd" id="1_wceal"]
+
+[node name="OrbSpawner" type="Node2D" unique_id=1447230262]
+script = ExtResource("1_wceal")

@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://dv5csjo74thiy"]
+
+[ext_resource type="Script" uid="uid://blem0a3v1ofor" path="res://Script/Objects/Projectile.gd" id="1_dgpv5"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_h0jfm"]
+radius = 60.033325
+
+[node name="Projectile" type="RigidBody2D" unique_id=1774119149]
+script = ExtResource("1_dgpv5")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1574027373]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1776881197]
+shape = SubResource("CircleShape2D_h0jfm")

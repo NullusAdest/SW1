@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://hq63rtu3jcgc"]
+
+[ext_resource type="Script" uid="uid://c00t6482bkmt" path="res://Script/Objects/Orb.gd" id="1_ckluq"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_h0jfm"]
+radius = 84.0
+
+[node name="Orb" type="Area2D" unique_id=979706664]
+script = ExtResource("1_ckluq")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=831225881]
+position = Vector2(768, 298)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=257431681]
+position = Vector2(454, 238)
+shape = SubResource("CircleShape2D_h0jfm")
+
+[node name="Timer" type="Timer" parent="." unique_id=844961303]
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

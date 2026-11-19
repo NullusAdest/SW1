@@ -37,9 +37,18 @@ offset_right = 764.0
 offset_bottom = 416.0
 text = "Quit"
 
+[node name="Score" type="Button" parent="MenuButton" unique_id=782245072]
+layout_mode = 0
+offset_left = 394.0
+offset_top = 442.0
+offset_right = 764.0
+offset_bottom = 508.0
+text = "Score Board"
+
 [node name="Fade_transitions" parent="." unique_id=1275962224 instance=ExtResource("2_853f1")]
 
 [connection signal="pressed" from="MenuButton/Start" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="MenuButton/Settings" to="." method="_on_settings_pressed"]
 [connection signal="pressed" from="MenuButton/Quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="MenuButton/Score" to="." method="_on_score_pressed"]
 [connection signal="Timeout" from="Fade_transitions" to="." method="_on_fade_timer_timeout"]

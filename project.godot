@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="SW1"
-run/main_scene="uid://bfu4d3dtap0ij"
+run/main_scene="uid://38rgeglx06uc"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
