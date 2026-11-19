@@ -28,9 +28,9 @@ function addSharedLayout() {
 	const links = document.createElement("ul");
 	links.append(
 		createNavigationLink("Home", "index.html"),
-		createNavigationLink("Design Documents", "docs/design_docs.html"),
-		createNavigationLink("Bibliography", "docs/bibliography.html"),
-		createNavigationLink("Contact Us", "docs/contact_info.html"),
+		createNavigationLink("Design Documents", "/design_docs.html"),
+		createNavigationLink("Bibliography", "/bibliography.html"),
+		createNavigationLink("Contact Us", "/contact_info.html"),
 		createNavigationLink("Github Repository", "https://github.com/NullusAdest/SW1")
 	);
 	navigation.append(links);
