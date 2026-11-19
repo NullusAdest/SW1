@@ -28,10 +28,11 @@ function addSharedLayout() {
 	const links = document.createElement("ul");
 	links.append(
 		createNavigationLink("Home", "index.html"),
-		createNavigationLink("Design Documents", "/design_docs.html"),
-		createNavigationLink("Bibliography", "/bibliography.html"),
-		createNavigationLink("Contact Us", "/contact_info.html"),
-		createNavigationLink("Github Repository", "https://github.com/NullusAdest/SW1")
+		createNavigationLink("Design Documents", "design_docs.html"),
+		createNavigationLink("Bibliography", "bibliography.html"),
+		createNavigationLink("Contact Us", "contact_info.html"),
+		createNavigationLink("Github Repository", "https://github.com/NullusAdest/SW1"),
+		createNavigationLink("Downloads", "downloads.html")
 	);
 	navigation.append(links);
 	sidebar.append(navigation);
