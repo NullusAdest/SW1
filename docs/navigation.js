@@ -42,7 +42,7 @@ function addSharedLayout() {
 	const header = document.createElement("header");
 	header.className = "site-header";
 	const title = document.createElement("h1");
-	title.textContent = "GAME TITLE";
+	title.textContent = "Fraction Fling";
 	header.append(title);
 
 	const pageContent = document.createElement("main");
