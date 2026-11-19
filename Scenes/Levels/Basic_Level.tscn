@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://def2x0dejxf7p"]
+
+[ext_resource type="Script" uid="uid://c4iqunfxlcj7w" path="res://Script/Level/game.gd" id="1_f21yx"]
+[ext_resource type="PackedScene" uid="uid://cvutqxrqom1y8" path="res://Scenes/Helpers/OrbSpawner.tscn" id="2_sb4ud"]
+[ext_resource type="PackedScene" uid="uid://hq63rtu3jcgc" path="res://Scenes/Objects/Orb.tscn" id="3_bf5ch"]
+[ext_resource type="Script" uid="uid://ckdu8rtjnm6hm" path="res://Script/Objects/Slingshot.gd" id="3_g4xpo"]
+[ext_resource type="Texture2D" uid="uid://djn1pwg6rklsy" path="res://Sprites/Ball_sprite.png" id="4_ilbfi"]
+[ext_resource type="PackedScene" uid="uid://dv5csjo74thiy" path="res://Scenes/Objects/Projectile.tscn" id="6_luuui"]
+
+[node name="BasicLevel" type="Node2D" unique_id=536775827]
+script = ExtResource("1_f21yx")
+
+[node name="OrbSpawner" parent="." unique_id=1447230262 instance=ExtResource("2_sb4ud")]
+orb_scene = ExtResource("3_bf5ch")
+orb_textures = Array[Texture2D]([ExtResource("4_ilbfi")])
+
+[node name="SlingShot" type="Node2D" parent="." unique_id=2116391588]
+script = ExtResource("3_g4xpo")
+projectile_scene = ExtResource("6_luuui")
+orb_textures = Array[Texture2D]([ExtResource("4_ilbfi")])
+
+[node name="Sprite2D" type="Sprite2D" parent="SlingShot" unique_id=1703909299]
+
+[node name="Launchpoint" type="Marker2D" parent="SlingShot" unique_id=498515867]
+position = Vector2(550, 623)
+
+[node name="LoadedOrb" type="Sprite2D" parent="SlingShot" unique_id=168798053]
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=773426488]
+
+[node name="EndGameButton" type="Button" parent="HUD" unique_id=1957574639]
+process_mode = 3
+offset_left = 519.0
+offset_top = 3.0
+offset_right = 611.0
+offset_bottom = 34.0
+text = "END GAME"
+
+[node name="ScoreLabel" type="Label" parent="HUD" unique_id=1864768148]
+offset_left = 1006.0
+offset_top = 593.0
+offset_right = 1151.0
+offset_bottom = 646.0
+
+[node name="TimerLabel" type="Label" parent="HUD" unique_id=1659587132]
+offset_left = 477.0
+offset_top = 1.0
+offset_right = 569.0
+offset_bottom = 55.0
+
+[node name="HeartsLabel" type="Label" parent="HUD" unique_id=1696404053]
+offset_left = 4.0
+offset_top = 592.0
+offset_right = 127.0
+offset_bottom = 644.0
+
+[node name="AmmoSprite" type="Sprite2D" parent="HUD" unique_id=593241076]
+
+[node name="GameOverPanel" type="Panel" parent="HUD" unique_id=259728355]
+visible = false
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 1160.0
+offset_bottom = 643.0
+
+[node name="CenterContainer" type="CenterContainer" parent="HUD/GameOverPanel" unique_id=1376047203]
+layout_mode = 0
+offset_left = 396.0
+offset_top = 161.0
+offset_right = 722.0
+offset_bottom = 400.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/GameOverPanel/CenterContainer" unique_id=133284328]
+layout_mode = 2
+alignment = 1
+
+[node name="GameOverLabel" type="Label" parent="HUD/GameOverPanel/CenterContainer/VBoxContainer" unique_id=2123609356]
+layout_mode = 2
+text = "GAME OVER!"
+
+[node name="FinalScoreLabel" type="Label" parent="HUD/GameOverPanel/CenterContainer/VBoxContainer" unique_id=399277474]
+layout_mode = 2
+text = "Final Score: 0"
+
+[node name="QuitButton" type="Button" parent="HUD/GameOverPanel/CenterContainer/VBoxContainer" unique_id=380002310]
+process_mode = 3
+layout_mode = 2
+text = "Quit Game"
