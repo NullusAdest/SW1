@@ -16,6 +16,7 @@ var game_ended: bool = false
 @onready var game_over_label = $HUD/GameOverPanel/CenterContainer/VBoxContainer/GameOverLabel
 @onready var final_score_label = $HUD/GameOverPanel/CenterContainer/VBoxContainer/FinalScoreLabel
 @onready var quit_button = $HUD/GameOverPanel/CenterContainer/VBoxContainer/QuitButton
+@onready var main_menu_button = $HUD/GameOverPanel/CenterContainer/VBoxContainer/MainMenuButton
 
 
 func _ready() -> void:
@@ -23,6 +24,7 @@ func _ready() -> void:
 	orb_spawner.orb_expired.connect(_on_orb_expired)
 	end_game_button.pressed.connect(_on_end_game_pressed)
 	quit_button.pressed.connect(_on_quit_pressed)
+	main_menu_button.pressed.connect(_on_main_menu_pressed)
 	game_over_panel.hide()
 	update_hud()
 
@@ -55,6 +57,7 @@ func game_over() -> void:
 	orb_spawner.set_physics_process(false)
 	if orb_spawner.spawn_timer:
 		orb_spawner.spawn_timer.stop()
+	update_leaderboard()
 	game_over_label.text = "GAME OVER!"
 	final_score_label.text = "Final Score: " + str(score)
 	game_over_panel.show()
@@ -70,3 +73,19 @@ func _on_end_game_pressed() -> void:
 
 func _on_quit_pressed() -> void:
 	get_tree().quit()
+
+func _on_main_menu_pressed() -> void:
+	print("Back to main")
+	get_tree().paused = false
+	get_tree().change_scene_to_file("res://Scenes/Main.tscn")
+
+func update_leaderboard():
+	ScoreTracker._load()
+	var scores = ScoreTracker.scores.high_scores
+	scores.push_back(score)
+	scores.sort()
+	if scores.size() > 5:
+		scores.pop_back()
+	ScoreTracker.scores.high_scores = scores
+	print(scores)
+	ScoreTracker._save()

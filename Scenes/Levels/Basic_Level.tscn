@@ -57,7 +57,6 @@ offset_bottom = 644.0
 [node name="AmmoSprite" type="Sprite2D" parent="HUD" unique_id=593241076]
 
 [node name="GameOverPanel" type="Panel" parent="HUD" unique_id=259728355]
-visible = false
 offset_left = 2.0
 offset_top = 2.0
 offset_right = 1160.0
@@ -81,6 +80,10 @@ text = "GAME OVER!"
 [node name="FinalScoreLabel" type="Label" parent="HUD/GameOverPanel/CenterContainer/VBoxContainer" unique_id=399277474]
 layout_mode = 2
 text = "Final Score: 0"
+
+[node name="MainMenuButton" type="Button" parent="HUD/GameOverPanel/CenterContainer/VBoxContainer" unique_id=885142541]
+layout_mode = 2
+text = "Main Menu"
 
 [node name="QuitButton" type="Button" parent="HUD/GameOverPanel/CenterContainer/VBoxContainer" unique_id=380002310]
 process_mode = 3

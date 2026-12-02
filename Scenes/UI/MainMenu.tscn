@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://t6dcll5df5qs" path="res://Script/main_menu.gd" id="1_tt5f1"]
 [ext_resource type="PackedScene" uid="uid://dqixyw1hd7xki" path="res://Scenes/Fade_transitions.tscn" id="2_853f1"]
+[ext_resource type="Texture2D" uid="uid://kteedtr1j4w8" path="res://Sprites/menu_logo.png" id="3_72sra"]
 
 [node name="MainMenu" type="Control" unique_id=1466210018]
 layout_mode = 3
@@ -10,8 +11,10 @@ script = ExtResource("1_tt5f1")
 
 [node name="MenuButton" type="MenuButton" parent="." unique_id=2026913191]
 layout_mode = 0
-offset_right = 1154.0
-offset_bottom = 644.0
+offset_left = -244.0
+offset_top = 1.0
+offset_right = 910.0
+offset_bottom = 645.0
 
 [node name="Start" type="Button" parent="MenuButton" unique_id=1215504240]
 layout_mode = 0
@@ -46,6 +49,14 @@ offset_bottom = 508.0
 text = "Score Board"
 
 [node name="Fade_transitions" parent="." unique_id=1275962224 instance=ExtResource("2_853f1")]
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1533803988]
+layout_mode = 0
+offset_left = 644.0
+offset_top = 29.0
+offset_right = 1084.0
+offset_bottom = 612.0
+texture = ExtResource("3_72sra")
 
 [connection signal="pressed" from="MenuButton/Start" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="MenuButton/Settings" to="." method="_on_settings_pressed"]

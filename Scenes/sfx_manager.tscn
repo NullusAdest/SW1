@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://25scu8nckioq"]
+
+[ext_resource type="Script" uid="uid://wtedp4ocasny" path="res://Script/ui_sfx.gd" id="1_33n4p"]
+[ext_resource type="AudioStream" uid="uid://b2ijrho1xvkf3" path="res://Sprites/mixkit-modern-technology-select-3124.wav" id="2_16vp1"]
+[ext_resource type="AudioStream" uid="uid://b8t6meveigeg6" path="res://Sprites/The Builder.mp3" id="3_16vp1"]
+
+[node name="SfxManager" type="Node" unique_id=291392080]
+script = ExtResource("1_33n4p")
+
+[node name="ClickSfx" type="AudioStreamPlayer" parent="." unique_id=446901779]
+stream = ExtResource("2_16vp1")
+bus = &"SFX"
+
+[node name="Bgm" type="AudioStreamPlayer" parent="." unique_id=907627250]
+stream = ExtResource("3_16vp1")
+autoplay = true
+bus = &"Music"

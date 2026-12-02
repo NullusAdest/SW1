@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://bfu4d3dtap0ij" path="res://Scenes/UI/MainMenu.tscn" id="1_idj7w"]
 [ext_resource type="Script" uid="uid://d05p4ydmkavuh" path="res://Script/main.gd" id="1_kln2b"]
 [ext_resource type="PackedScene" uid="uid://coy8nbttegrsv" path="res://Scenes/UI/OptionsMenu.tscn" id="2_kln2b"]
+[ext_resource type="PackedScene" uid="uid://coulbpx4j17tk" path="res://Scenes/UI/ScoreMenu.tscn" id="4_rgh2o"]
 
 [node name="Main" type="Control" unique_id=1277666132]
 layout_mode = 3
@@ -17,4 +18,9 @@ script = ExtResource("1_kln2b")
 layout_mode = 0
 
 [node name="OptionsMenu" parent="." unique_id=741814444 instance=ExtResource("2_kln2b")]
+visible = false
+layout_mode = 0
+
+[node name="ScoreMenu" parent="." unique_id=399216425 instance=ExtResource("4_rgh2o")]
+visible = false
 layout_mode = 0
