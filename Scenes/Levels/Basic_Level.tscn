@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://ckdu8rtjnm6hm" path="res://Script/Objects/Slingshot.gd" id="3_g4xpo"]
 [ext_resource type="Texture2D" uid="uid://djn1pwg6rklsy" path="res://Sprites/Ball_sprite.png" id="4_ilbfi"]
 [ext_resource type="PackedScene" uid="uid://dv5csjo74thiy" path="res://Scenes/Objects/Projectile.tscn" id="6_luuui"]
+[ext_resource type="Texture2D" uid="uid://cy2fepgagijuy" path="res://Sprites/slingshot.png" id="7_0c2d7"]
 
 [node name="BasicLevel" type="Node2D" unique_id=536775827]
 script = ExtResource("1_f21yx")
@@ -20,9 +21,12 @@ projectile_scene = ExtResource("6_luuui")
 orb_textures = Array[Texture2D]([ExtResource("4_ilbfi")])
 
 [node name="Sprite2D" type="Sprite2D" parent="SlingShot" unique_id=1703909299]
+position = Vector2(557, 558)
+scale = Vector2(0.78846157, 0.86024845)
+texture = ExtResource("7_0c2d7")
 
 [node name="Launchpoint" type="Marker2D" parent="SlingShot" unique_id=498515867]
-position = Vector2(550, 623)
+position = Vector2(553, 494)
 
 [node name="LoadedOrb" type="Sprite2D" parent="SlingShot" unique_id=168798053]
 
@@ -57,6 +61,7 @@ offset_bottom = 644.0
 [node name="AmmoSprite" type="Sprite2D" parent="HUD" unique_id=593241076]
 
 [node name="GameOverPanel" type="Panel" parent="HUD" unique_id=259728355]
+visible = false
 offset_left = 2.0
 offset_top = 2.0
 offset_right = 1160.0

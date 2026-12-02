@@ -83,7 +83,7 @@ func update_leaderboard():
 	ScoreTracker._load()
 	var scores = ScoreTracker.scores.high_scores
 	scores.push_back(score)
-	scores.sort()
+	scores.sort_custom(func(a, b): return a > b)
 	if scores.size() > 5:
 		scores.pop_back()
 	ScoreTracker.scores.high_scores = scores
