@@ -24,6 +24,7 @@ GameStateManager="*uid://bwoi4gmgofbjk"
 LevelManager="*uid://dls8440q0v378"
 MathProblemManager="*uid://dsbnjkgbx3th2"
 ScoreManager="*uid://cphx7lv1xtpo8"
+FractionData="*uid://y3asjnyfk5xb"
 
 [display]
 

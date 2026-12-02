@@ -10,5 +10,9 @@ script = ExtResource("1_dgpv5")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1574027373]
 
+[node name="Label" type="Label" parent="." unique_id=9996746]
+offset_right = 40.0
+offset_bottom = 23.0
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1776881197]
 shape = SubResource("CircleShape2D_h0jfm")

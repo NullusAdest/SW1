@@ -7,14 +7,22 @@ radius = 84.0
 
 [node name="Orb" type="Area2D" unique_id=979706664]
 script = ExtResource("1_ckluq")
+lifetime = 10.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=831225881]
-position = Vector2(768, 298)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=257431681]
-position = Vector2(454, 238)
 shape = SubResource("CircleShape2D_h0jfm")
 
 [node name="Timer" type="Timer" parent="." unique_id=844961303]
+
+[node name="Label" type="Label" parent="." unique_id=540536565]
+offset_left = -44.0
+offset_top = -27.0
+offset_right = 44.0
+offset_bottom = 55.0
+text = "5/10+
+"
+vertical_alignment = 1
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
