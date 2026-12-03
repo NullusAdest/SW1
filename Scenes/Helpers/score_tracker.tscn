@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://niwxtury8pip"]
+
+[ext_resource type="Script" uid="uid://uhgg5n5yk1j3" path="res://Script/Helpers/score_tracker.gd" id="1_mog5k"]
+
+[node name="ScoreTracker" type="Node" unique_id=1531016734]
+script = ExtResource("1_mog5k")
