@@ -27,7 +27,6 @@ GameManager="*uid://dh50fekltrfbc"
 GameStateManager="*uid://bwoi4gmgofbjk"
 LevelManager="*uid://dls8440q0v378"
 MathProblemManager="*uid://dsbnjkgbx3th2"
-ScoreManager="*uid://btv5woqqam3nh"
 SfxManager="*uid://25scu8nckioq"
 ScoreTracker="*uid://niwxtury8pip"
 

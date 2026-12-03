@@ -15,8 +15,8 @@ func _ready() -> void:
 	value = db_to_linear(AudioServer.get_bus_volume_db(bus_index))
 	pass # Replace with function body.
 
-func on_value_changed(value: float) -> void:
+func on_value_changed(new_value: float) -> void:
 	AudioServer.set_bus_volume_db(
 		bus_index,
-		linear_to_db(value)
+		linear_to_db(new_value)
 	)

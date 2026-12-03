@@ -10,6 +10,7 @@ signal ammo_changed(type, texture)
 
 @onready var launch_point: Marker2D = $Launchpoint
 @onready var loaded_orb: Sprite2D = $LoadedOrb
+@onready var throw_sfx_player: AudioStreamPlayer2D = $ThrowSfxPlayer
 
 var current_orb_type: int = 0
 
@@ -46,4 +47,5 @@ func shoot_orb(target_position: Vector2) -> void:
 	var direction = (target_position - launch_point.global_position).normalized()
 	projectile.linear_velocity = direction * launch_speed
 	print("ORB FIRED!")
+	throw_sfx_player.play()
 	reload_orb()

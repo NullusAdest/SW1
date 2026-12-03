@@ -1,7 +1,9 @@
-
 extends Area2D
 
+class_name Orb
+
 signal popped
+signal failed_pop
 signal expired
 
 @export var lifetime: float = 20.0
@@ -10,7 +12,8 @@ var orb_type: int = 0
 
 @onready var timer: Timer = $Timer
 @onready var sprite: Sprite2D = $Sprite2D
-
+@onready var success_sfx: AudioStreamPlayer2D = $SuccessSfx
+@onready var failure_sfx: AudioStreamPlayer2D = $FailureSfx
 
 func _ready() -> void:
 	print("Orb created!")
@@ -42,9 +45,11 @@ func _on_body_entered(body: Node2D) -> void:
 			body.queue_free()
 		else:
 			print("Wrong orb!")
+			failed_pop.emit()
 			body.queue_free()
 
 func _on_timer_timeout() -> void:
 	print("Orb expired!")
+	failure_sfx.play()
 	expired.emit()
 	queue_free()

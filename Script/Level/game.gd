@@ -87,5 +87,4 @@ func update_leaderboard():
 	if scores.size() > 5:
 		scores.pop_back()
 	ScoreTracker.scores.high_scores = scores
-	print(scores)
 	ScoreTracker._save()

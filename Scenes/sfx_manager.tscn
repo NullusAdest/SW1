@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://wtedp4ocasny" path="res://Script/ui_sfx.gd" id="1_33n4p"]
 [ext_resource type="AudioStream" uid="uid://b2ijrho1xvkf3" path="res://Sprites/mixkit-modern-technology-select-3124.wav" id="2_16vp1"]
 [ext_resource type="AudioStream" uid="uid://b8t6meveigeg6" path="res://Sprites/The Builder.mp3" id="3_16vp1"]
+[ext_resource type="AudioStream" uid="uid://drl3sotcn18r8" path="res://Sprites/correct_sfx.wav" id="4_roany"]
+[ext_resource type="AudioStream" uid="uid://b2wcmf4rnpydq" path="res://Sprites/incorrect_sfx.wav" id="5_eh660"]
 
 [node name="SfxManager" type="Node" unique_id=291392080]
 script = ExtResource("1_33n4p")
@@ -18,3 +20,10 @@ volume_db = -6.597
 autoplay = true
 bus = &"Music"
 parameters/looping = true
+
+[node name="SuccessSfx" type="AudioStreamPlayer" parent="." unique_id=1629988022]
+stream = ExtResource("4_roany")
+volume_db = -6.958
+
+[node name="FailureSfx" type="AudioStreamPlayer" parent="." unique_id=1928689762]
+stream = ExtResource("5_eh660")
