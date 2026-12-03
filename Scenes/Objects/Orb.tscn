@@ -1,8 +1,6 @@
 [gd_scene format=3 uid="uid://hq63rtu3jcgc"]
 
 [ext_resource type="Script" uid="uid://c00t6482bkmt" path="res://Script/Objects/Orb.gd" id="1_ckluq"]
-[ext_resource type="AudioStream" uid="uid://drl3sotcn18r8" path="res://Sprites/correct_sfx.wav" id="2_js3fy"]
-[ext_resource type="AudioStream" uid="uid://b2wcmf4rnpydq" path="res://Sprites/incorrect_sfx.wav" id="3_drupc"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_h0jfm"]
 radius = 84.0
@@ -18,11 +16,5 @@ position = Vector2(454, 238)
 shape = SubResource("CircleShape2D_h0jfm")
 
 [node name="Timer" type="Timer" parent="." unique_id=844961303]
-
-[node name="SuccessSfx" type="AudioStreamPlayer2D" parent="." unique_id=40379112]
-stream = ExtResource("2_js3fy")
-
-[node name="FailureSfx" type="AudioStreamPlayer2D" parent="." unique_id=946334047]
-stream = ExtResource("3_drupc")
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
