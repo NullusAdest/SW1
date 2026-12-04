@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://hq63rtu3jcgc" path="res://Scenes/Objects/Orb.tscn" id="3_bf5ch"]
 [ext_resource type="Script" uid="uid://ckdu8rtjnm6hm" path="res://Script/Objects/Slingshot.gd" id="3_g4xpo"]
 [ext_resource type="Texture2D" uid="uid://bbaj71g1x3tts" path="res://Sprites/small_target.png" id="4_i40t8"]
-[ext_resource type="Texture2D" uid="uid://djn1pwg6rklsy" path="res://Sprites/Ball_sprite.png" id="4_ilbfi"]
+[ext_resource type="Texture2D" uid="uid://t4fafjx21i5r" path="res://Sprites/Ball_sprite.png" id="4_ilbfi"]
 [ext_resource type="PackedScene" uid="uid://dv5csjo74thiy" path="res://Scenes/Objects/Projectile.tscn" id="6_luuui"]
 [ext_resource type="Texture2D" uid="uid://cy2fepgagijuy" path="res://Sprites/slingshot.png" id="7_0c2d7"]
 [ext_resource type="AudioStream" uid="uid://cl1nkk3udnvwx" path="res://Sprites/throw_projectile_sfx.wav" id="9_y8afc"]
@@ -33,7 +33,7 @@ position = Vector2(553, 494)
 [node name="LoadedOrb" type="Sprite2D" parent="SlingShot" unique_id=168798053]
 position = Vector2(553, 494)
 
-[node name="AnswerLabel" type="Label" parent="SlingShot/LoadedOrb"]
+[node name="AnswerLabel" type="Label" parent="SlingShot/LoadedOrb" unique_id=1565307962]
 offset_left = -32.0
 offset_top = -12.0
 offset_right = 32.0
