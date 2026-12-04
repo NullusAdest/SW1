@@ -3,7 +3,7 @@ extends RigidBody2D
 
 @export var projectile_lifetime: float = 3.0
 
-var orb_type: int = 0
+var answer_key: String = ""
 
 var lifetime_timer: Timer
 
@@ -21,17 +21,14 @@ func _ready() -> void:
 	lifetime_timer.start()
 
 
-func setup(type: int, texture: Texture2D) -> void:
-	orb_type = type
-
+func setup(problem: Dictionary, texture: Texture2D) -> void:
+	answer_key = problem["answer_key"]
 	$Sprite2D.texture = texture
-
-	var fraction = FractionData.get_fraction(type)
-	$Label.text = fraction["answer"]
+	$Label.text = problem["answer"]
 
 
-func get_orb_type() -> int:
-	return orb_type
+func get_answer_key() -> String:
+	return answer_key
 
 
 func _on_lifetime_timeout() -> void:

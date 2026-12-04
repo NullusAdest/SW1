@@ -31,6 +31,15 @@ texture = ExtResource("7_0c2d7")
 position = Vector2(553, 494)
 
 [node name="LoadedOrb" type="Sprite2D" parent="SlingShot" unique_id=168798053]
+position = Vector2(553, 494)
+
+[node name="AnswerLabel" type="Label" parent="SlingShot/LoadedOrb"]
+offset_left = -32.0
+offset_top = -12.0
+offset_right = 32.0
+offset_bottom = 12.0
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="ThrowSfxPlayer" type="AudioStreamPlayer2D" parent="SlingShot" unique_id=1079149616]
 position = Vector2(551, 494)

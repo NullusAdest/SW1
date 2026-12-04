@@ -21,6 +21,7 @@ var game_ended: bool = false
 
 func _ready() -> void:
 	orb_spawner.orb_popped.connect(_on_orb_popped)
+	orb_spawner.orb_failed_pop.connect(_on_orb_failed_pop)
 	orb_spawner.orb_expired.connect(_on_orb_expired)
 	end_game_button.pressed.connect(_on_end_game_pressed)
 	quit_button.pressed.connect(_on_quit_pressed)
@@ -28,12 +29,27 @@ func _ready() -> void:
 	game_over_panel.hide()
 	update_hud()
 
-func _on_orb_popped() -> void:
+func _on_orb_popped(problem_difficulty: int, time_on_screen: float) -> void:
 	if game_ended:
 		return
-	score += 10
+	score += int(
+		10 * problem_difficulty
+		+ MathProblemManager.get_elapsed_seconds() / 30.0
+		+ time_on_screen
+	)
 	print("Score: ", score)
 	update_hud()
+
+
+func _on_orb_failed_pop() -> void:
+	if game_ended:
+		return
+	hearts -= 1
+	print("Hearts remaining: ", hearts)
+	update_hud()
+	if hearts <= 0:
+		game_over()
+
 
 func _on_orb_expired() -> void:
 	if game_ended:
