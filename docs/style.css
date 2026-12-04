@@ -79,6 +79,18 @@ body {
 	background-color: rgb(255, 0, 0);
 }
 
+.game-section {
+	max-width: 100%;
+}
+
+.game-frame {
+	aspect-ratio: 1156 / 647;
+	border: 0;
+	display: block;
+	max-width: 100%;
+	width: 1156px;
+}
+
 .home {
 	background-color: blue;
 	color: white;
