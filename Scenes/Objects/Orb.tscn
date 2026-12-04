@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://hq63rtu3jcgc"]
 
 [ext_resource type="Script" uid="uid://c00t6482bkmt" path="res://Script/Objects/Orb.gd" id="1_ckluq"]
+[ext_resource type="AudioStream" uid="uid://drl3sotcn18r8" path="res://Sprites/correct_sfx.wav" id="2_js3fy"]
+[ext_resource type="AudioStream" uid="uid://b2wcmf4rnpydq" path="res://Sprites/incorrect_sfx.wav" id="3_drupc"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_h0jfm"]
 radius = 84.0
@@ -17,12 +19,20 @@ shape = SubResource("CircleShape2D_h0jfm")
 [node name="Timer" type="Timer" parent="." unique_id=844961303]
 
 [node name="Label" type="Label" parent="." unique_id=540536565]
-offset_left = -44.0
+offset_left = -37.0
 offset_top = -27.0
-offset_right = 44.0
-offset_bottom = 55.0
-text = "5/10+
+offset_right = 38.0
+offset_bottom = 22.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+text = "
 "
 vertical_alignment = 1
+
+[node name="SuccessSfx" type="AudioStreamPlayer2D" parent="." unique_id=1421369421]
+stream = ExtResource("2_js3fy")
+
+[node name="FailureSfx" type="AudioStreamPlayer2D" parent="." unique_id=1066724071]
+stream = ExtResource("3_drupc")
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

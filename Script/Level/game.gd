@@ -4,6 +4,7 @@ extends Node2D
 var score: int = 0
 var hearts: int = 3
 var game_ended: bool = false
+@export var level: int = 1
 
 @onready var orb_spawner = $OrbSpawner
 
@@ -19,6 +20,8 @@ var game_ended: bool = false
 @onready var main_menu_button = $HUD/GameOverPanel/CenterContainer/VBoxContainer/MainMenuButton
 
 
+func _enter_tree() -> void:
+	FractionData.load_level(level)
 func _ready() -> void:
 	orb_spawner.orb_popped.connect(_on_orb_popped)
 	orb_spawner.orb_expired.connect(_on_orb_expired)

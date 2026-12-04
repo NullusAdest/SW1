@@ -29,6 +29,7 @@ LevelManager="*uid://dls8440q0v378"
 MathProblemManager="*uid://dsbnjkgbx3th2"
 SfxManager="*uid://25scu8nckioq"
 ScoreTracker="*uid://niwxtury8pip"
+FractionData="*uid://y3asjnyfk5xb"
 
 [display]
 

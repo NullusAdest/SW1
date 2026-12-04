@@ -5,10 +5,13 @@
 [ext_resource type="PackedScene" uid="uid://hq63rtu3jcgc" path="res://Scenes/Objects/Orb.tscn" id="3_bf5ch"]
 [ext_resource type="Script" uid="uid://ckdu8rtjnm6hm" path="res://Script/Objects/Slingshot.gd" id="3_g4xpo"]
 [ext_resource type="Texture2D" uid="uid://bbaj71g1x3tts" path="res://Sprites/small_target.png" id="4_i40t8"]
-[ext_resource type="Texture2D" uid="uid://djn1pwg6rklsy" path="res://Sprites/Ball_sprite.png" id="4_ilbfi"]
+[ext_resource type="Texture2D" uid="uid://t4fafjx21i5r" path="res://Sprites/Ball_sprite.png" id="4_ilbfi"]
 [ext_resource type="PackedScene" uid="uid://dv5csjo74thiy" path="res://Scenes/Objects/Projectile.tscn" id="6_luuui"]
 [ext_resource type="Texture2D" uid="uid://cy2fepgagijuy" path="res://Sprites/slingshot.png" id="7_0c2d7"]
+[ext_resource type="Texture2D" uid="uid://il103q87f34r" path="res://Sprites/Ball_sprite_2.png" id="8_kq26x"]
+[ext_resource type="Texture2D" uid="uid://c7ju0hgis2nk2" path="res://Sprites/Ball_sprite_3.png" id="9_7vle0"]
 [ext_resource type="AudioStream" uid="uid://cl1nkk3udnvwx" path="res://Sprites/throw_projectile_sfx.wav" id="9_y8afc"]
+[ext_resource type="Texture2D" uid="uid://c831yb6wjnb4i" path="res://Sprites/Ball_sprite_4.png" id="10_r62eo"]
 
 [node name="BasicLevel" type="Node2D" unique_id=536775827]
 script = ExtResource("1_f21yx")
@@ -20,7 +23,7 @@ orb_textures = Array[Texture2D]([ExtResource("4_i40t8")])
 [node name="SlingShot" type="Node2D" parent="." unique_id=2116391588]
 script = ExtResource("3_g4xpo")
 projectile_scene = ExtResource("6_luuui")
-orb_textures = Array[Texture2D]([ExtResource("4_ilbfi")])
+orb_textures = Array[Texture2D]([ExtResource("4_ilbfi"), ExtResource("8_kq26x"), ExtResource("9_7vle0"), ExtResource("10_r62eo")])
 
 [node name="Sprite2D" type="Sprite2D" parent="SlingShot" unique_id=1703909299]
 position = Vector2(557, 558)
@@ -31,8 +34,26 @@ texture = ExtResource("7_0c2d7")
 position = Vector2(553, 494)
 
 [node name="LoadedOrb" type="Sprite2D" parent="SlingShot" unique_id=168798053]
+position = Vector2(553, 494)
+texture = ExtResource("4_ilbfi")
+
+[node name="AnswerLabel" type="Label" parent="SlingShot" unique_id=423342848]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 534.5
+offset_top = 474.0
+offset_right = 571.5
+offset_bottom = 514.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="ThrowSfxPlayer" type="AudioStreamPlayer2D" parent="SlingShot" unique_id=1079149616]
+visible = false
 position = Vector2(551, 494)
 stream = ExtResource("9_y8afc")
 

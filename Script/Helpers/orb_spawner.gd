@@ -57,7 +57,7 @@ func spawn_orb() -> void:
 
 	var fraction = available_questions.pop_at(random_index)
 
-	var question_id = FractionData.FRACTIONS.find(fraction)
+	var question_id = FractionData.fractions.find(fraction)
 
 	var orb = orb_scene.instantiate()
 	add_child(orb)
