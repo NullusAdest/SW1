@@ -7,12 +7,26 @@ layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_d7vwk")
 
-[node name="Return" type="Button" parent="." unique_id=1170225109]
+[node name="Buttons" type="MenuButton" parent="." unique_id=58525060]
 layout_mode = 0
-offset_left = 214.0
-offset_top = 411.0
-offset_right = 460.0
+offset_left = 195.0
+offset_top = 241.0
+offset_right = 426.0
 offset_bottom = 482.0
+
+[node name="Download" type="Button" parent="Buttons" unique_id=492959647]
+layout_mode = 0
+offset_top = 94.0
+offset_right = 231.0
+offset_bottom = 125.0
+text = "Download"
+
+[node name="Return" type="Button" parent="Buttons" unique_id=1170225109]
+layout_mode = 0
+offset_left = -1.0
+offset_top = 167.0
+offset_right = 230.0
+offset_bottom = 198.0
 text = "RETURN"
 
 [node name="HighScores" type="Label" parent="." unique_id=835389485]
@@ -37,4 +51,5 @@ offset_bottom = 186.0
 theme_override_font_sizes/font_size = 90
 text = "High Scores"
 
-[connection signal="pressed" from="Return" to="." method="_on_return_pressed"]
+[connection signal="pressed" from="Buttons/Download" to="." method="_on_download_pressed"]
+[connection signal="pressed" from="Buttons/Return" to="." method="_on_return_pressed"]
