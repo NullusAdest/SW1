@@ -48,8 +48,6 @@ func _on_download_pressed() -> void:
 		file.close()
 		print("Saved to ", dest)
 
-# ---------- XLSX building ----------
-
 func _build_xlsx(path: String, data: Array) -> bool:
 	var zip := ZIPPacker.new()
 	if zip.open(path) != OK:
