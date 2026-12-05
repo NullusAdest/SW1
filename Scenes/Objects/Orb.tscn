@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://hq63rtu3jcgc"]
 
 [ext_resource type="Script" uid="uid://c00t6482bkmt" path="res://Script/Objects/Orb.gd" id="1_ckluq"]
+[ext_resource type="Script" uid="uid://dukgyomhtl1l6" path="res://Script/Objects/progress_bar.gd" id="2_uxdfn"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_h0jfm"]
 radius = 84.0
@@ -24,5 +25,14 @@ offset_right = 70.0
 offset_bottom = 42.0
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=417787055]
+offset_left = -91.0
+offset_top = -84.0
+offset_right = 91.0
+offset_bottom = -66.0
+theme_override_font_sizes/font_size = 10
+max_value = 1.0
+script = ExtResource("2_uxdfn")
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
