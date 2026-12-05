@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://dv5csjo74thiy" path="res://Scenes/Objects/Projectile.tscn" id="6_luuui"]
 [ext_resource type="Texture2D" uid="uid://cy2fepgagijuy" path="res://Sprites/slingshot.png" id="7_0c2d7"]
 [ext_resource type="AudioStream" uid="uid://cl1nkk3udnvwx" path="res://Sprites/throw_projectile_sfx.wav" id="9_y8afc"]
+[ext_resource type="Texture2D" uid="uid://ccr35wki8ak2h" path="res://Sprites/background.png" id="10_t5nof"]
 
 [node name="BasicLevel" type="Node2D" unique_id=536775827]
 script = ExtResource("1_f21yx")
@@ -18,20 +19,21 @@ orb_scene = ExtResource("3_bf5ch")
 orb_textures = Array[Texture2D]([ExtResource("4_i40t8")])
 
 [node name="SlingShot" type="Node2D" parent="." unique_id=2116391588]
+position = Vector2(562, 507)
 script = ExtResource("3_g4xpo")
 projectile_scene = ExtResource("6_luuui")
 orb_textures = Array[Texture2D]([ExtResource("4_ilbfi")])
 
 [node name="Sprite2D" type="Sprite2D" parent="SlingShot" unique_id=1703909299]
-position = Vector2(557, 558)
+position = Vector2(5.5, 3.5)
 scale = Vector2(0.78846157, 0.86024845)
 texture = ExtResource("7_0c2d7")
 
 [node name="Launchpoint" type="Marker2D" parent="SlingShot" unique_id=498515867]
-position = Vector2(553, 494)
+position = Vector2(1.5, -60.5)
 
 [node name="LoadedOrb" type="Sprite2D" parent="SlingShot" unique_id=168798053]
-position = Vector2(553, 494)
+position = Vector2(1.5, -60.5)
 
 [node name="AnswerLabel" type="Label" parent="SlingShot/LoadedOrb" unique_id=1565307962]
 offset_left = -32.0
@@ -40,9 +42,10 @@ offset_right = 32.0
 offset_bottom = 12.0
 horizontal_alignment = 1
 vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="ThrowSfxPlayer" type="AudioStreamPlayer2D" parent="SlingShot" unique_id=1079149616]
-position = Vector2(551, 494)
+position = Vector2(-0.5, -60.5)
 stream = ExtResource("9_y8afc")
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=773426488]
@@ -109,3 +112,9 @@ text = "Main Menu"
 process_mode = 3
 layout_mode = 2
 text = "Quit Game"
+
+[node name="Background" type="TextureRect" parent="." unique_id=712214738]
+z_index = -1
+offset_right = 1152.0
+offset_bottom = 648.0
+texture = ExtResource("10_t5nof")
