@@ -13,6 +13,9 @@ script = ExtResource("1_dgpv5")
 [node name="Label" type="Label" parent="." unique_id=9996746]
 offset_right = 40.0
 offset_bottom = 23.0
+pivot_offset = Vector2(20, 11.5)
+offset_transform_enabled = true
+offset_transform_position = Vector2(-11.5, -11.5)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1776881197]
 shape = SubResource("CircleShape2D_h0jfm")
