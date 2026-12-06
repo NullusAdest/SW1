@@ -1,6 +1,6 @@
 extends Area2D
 
-class_name Orb
+class_name Target
 
 signal popped
 signal failed_pop
@@ -17,7 +17,7 @@ var problem_difficulty: int = 1
 @onready var label: Label = $Label
 
 func _ready() -> void:
-	print("Orb created!")
+	print("Target created!")
 	timer.wait_time = lifetime
 	timer.one_shot = true
 	timer.start()
@@ -57,17 +57,17 @@ func get_time_alive() -> float:
 func _on_body_entered(body: Node2D) -> void:
 	if body.has_method("get_answer_key"):
 		if body.get_answer_key() == answer_key:
-			print("MATCH! Orb popped!")
+			print("MATCH! Target popped!")
 			timer.stop()
 			popped.emit()
 			queue_free()
 			body.queue_free()
 		else:
-			print("Wrong orb!")
+			print("Wrong target!")
 			failed_pop.emit()
 			body.queue_free()
 
 func _on_timer_timeout() -> void:
-	print("Orb expired!")
+	print("Target expired!")
 	expired.emit()
 	queue_free()

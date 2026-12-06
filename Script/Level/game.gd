@@ -5,7 +5,7 @@ var score: int = 0
 var hearts: int = 3
 var game_ended: bool = false
 
-@onready var orb_spawner = $OrbSpawner
+@onready var target_spawner = $TargetSpawner
 
 @onready var score_label = $HUD/ScoreLabel
 @onready var hearts_label = $HUD/HeartsLabel
@@ -20,16 +20,16 @@ var game_ended: bool = false
 
 
 func _ready() -> void:
-	orb_spawner.orb_popped.connect(_on_orb_popped)
-	orb_spawner.orb_failed_pop.connect(_on_orb_failed_pop)
-	orb_spawner.orb_expired.connect(_on_orb_expired)
+	target_spawner.target_popped.connect(_on_target_popped)
+	target_spawner.target_failed_pop.connect(_on_target_failed_pop)
+	target_spawner.target_expired.connect(_on_target_expired)
 	end_game_button.pressed.connect(_on_end_game_pressed)
 	quit_button.pressed.connect(_on_quit_pressed)
 	main_menu_button.pressed.connect(_on_main_menu_pressed)
 	game_over_panel.hide()
 	update_hud()
 
-func _on_orb_popped(problem_difficulty: int, time_on_screen: float) -> void:
+func _on_target_popped(problem_difficulty: int, time_on_screen: float) -> void:
 	if game_ended:
 		return
 	score += int(
@@ -41,7 +41,7 @@ func _on_orb_popped(problem_difficulty: int, time_on_screen: float) -> void:
 	update_hud()
 
 
-func _on_orb_failed_pop() -> void:
+func _on_target_failed_pop() -> void:
 	if game_ended:
 		return
 	hearts -= 1
@@ -51,7 +51,7 @@ func _on_orb_failed_pop() -> void:
 		game_over()
 
 
-func _on_orb_expired() -> void:
+func _on_target_expired() -> void:
 	if game_ended:
 		return
 	hearts -= 1
@@ -69,8 +69,8 @@ func game_over() -> void:
 		return
 	game_ended = true
 	print("GAME OVER!")
-	orb_spawner.set_process(false)
-	orb_spawner.set_physics_process(false)
+	target_spawner.set_process(false)
+	target_spawner.set_physics_process(false)
 	update_leaderboard()
 	game_over_label.text = "GAME OVER!"
 	final_score_label.text = "Final Score: " + str(score)

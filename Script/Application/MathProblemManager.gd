@@ -27,7 +27,7 @@ func start_session() -> void:
 
 
 func generate_problem() -> Dictionary:
-	difficulty = get_current_difficulty()
+	difficulty = update_difficulty()
 	var denominators: Array = DENOMINATORS_BY_DIFFICULTY[difficulty - 1]
 	var left_denominator: int = denominators.pick_random()
 	var right_denominator: int = denominators.pick_random()
@@ -67,7 +67,7 @@ func generate_problem() -> Dictionary:
 	return problem
 
 
-func get_current_difficulty() -> int:
+func update_difficulty() -> int:
 	if _session_started_msec == 0:
 		return difficulty
 	@warning_ignore_start("integer_division")
@@ -84,7 +84,7 @@ func get_elapsed_seconds() -> float:
 
 
 func get_target_lifetime() -> float:
-	return maxf(7.0, 15.0 - float(get_current_difficulty() - 1) * 1.5)
+	return maxf(7.0, 15.0 - float(update_difficulty() - 1) * 1.5)
 
 
 func register_active_problem(problem: Dictionary) -> void:

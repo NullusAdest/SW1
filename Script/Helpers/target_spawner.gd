@@ -1,54 +1,49 @@
 extends Node2D
 
-const MIN_ORB_DISTANCE = 220.0
+const MIN_TARGET_DISTANCE = 220.0
 const SPAWN_ANGLES = [210.0, 240.0, 270.0, 300.0, 330.0]
 
-@export var orb_scene: PackedScene
-@export var orb_textures: Array[Texture2D]
+@export var target_scene: PackedScene
 
-@export var max_orbs: int = 3
+@export var max_targets: int = 3
 
-signal orb_popped(problem_difficulty: int, time_on_screen: float)
-signal orb_failed_pop
-signal orb_expired
+signal target_popped(problem_difficulty: int, time_on_screen: float)
+signal target_failed_pop
+signal target_expired
 
-var active_orbs: Array = []
+var active_targets: Array = []
 
 
 func _ready() -> void:
 	randomize()
 	MathProblemManager.start_session()
 
-	for index in range(max_orbs):
-		spawn_orb()
+	for index in range(max_targets):
+		spawn_target()
 
-
-
-
-
-func spawn_orb() -> void:
-	if orb_scene == null or orb_textures.is_empty():
+func spawn_target() -> void:
+	if target_scene == null:
 		return
 
-	if active_orbs.size() >= max_orbs:
+	if active_targets.size() >= max_targets:
 		return
 	var available_positions := _get_available_spawn_positions()
 	if available_positions.is_empty():
 		return
 
 	var problem: Dictionary = MathProblemManager.generate_problem()
-	var orb = orb_scene.instantiate()
-	orb.lifetime = MathProblemManager.get_target_lifetime()
-	orb.position = available_positions[0]
-	add_child(orb)
-	orb.setup(problem)
+	var target = target_scene.instantiate()
+	target.lifetime = MathProblemManager.get_target_lifetime()
+	target.position = available_positions[0]
+	add_child(target)
+	target.setup(problem)
 
-	active_orbs.append(orb)
+	active_targets.append(target)
 	MathProblemManager.register_active_problem(problem)
 
-	orb.popped.connect(_on_orb_popped.bind(orb))
-	orb.failed_pop.connect(_on_orb_failed_pop)
-	orb.expired.connect(_on_orb_expired.bind(orb))
+	target.popped.connect(_on_target_popped.bind(target))
+	target.failed_pop.connect(_on_target_failed_pop)
+	target.expired.connect(_on_target_expired.bind(target))
 	print("Spawned: ", problem["question"])
 
 
@@ -77,8 +72,8 @@ func _get_available_spawn_positions() -> Array[Vector2]:
 
 
 func _is_position_clear(_position: Vector2) -> bool:
-	for orb in active_orbs:
-		if orb.position.distance_to(_position) < MIN_ORB_DISTANCE:
+	for target in active_targets:
+		if target.position.distance_to(_position) < MIN_TARGET_DISTANCE:
 			return false
 	return true
 
@@ -86,28 +81,28 @@ func _is_position_clear(_position: Vector2) -> bool:
 func _is_path_clear(start: Vector2, end: Vector2) -> bool:
 	var path := end - start
 	var path_length_squared := path.length_squared()
-	for orb in active_orbs:
-		var progress := clampf((orb.position - start).dot(path) / path_length_squared, 0.0, 1.0)
+	for target in active_targets:
+		var progress := clampf((target.position - start).dot(path) / path_length_squared, 0.0, 1.0)
 		var closest_point := start + path * progress
-		if orb.position.distance_to(closest_point) < MIN_ORB_DISTANCE:
+		if target.position.distance_to(closest_point) < MIN_TARGET_DISTANCE:
 			return false
 	return true
 
 
-func _on_orb_popped(orb: Area2D) -> void:
-	active_orbs.erase(orb)
-	MathProblemManager.unregister_active_problem(orb.get_problem_id())
+func _on_target_popped(target: Area2D) -> void:
+	active_targets.erase(target)
+	MathProblemManager.unregister_active_problem(target.get_problem_id())
 	MathProblemManager.record_solved_problem()
-	orb_popped.emit(orb.get_problem_difficulty(), orb.get_time_alive())
-	call_deferred("spawn_orb")
+	target_popped.emit(target.get_problem_difficulty(), target.get_time_alive())
+	call_deferred("spawn_target")
 
 
-func _on_orb_failed_pop() -> void:
-	orb_failed_pop.emit()
+func _on_target_failed_pop() -> void:
+	target_failed_pop.emit()
 
 
-func _on_orb_expired(orb: Area2D) -> void:
-	active_orbs.erase(orb)
-	MathProblemManager.unregister_active_problem(orb.get_problem_id())
-	orb_expired.emit()
-	call_deferred("spawn_orb")
+func _on_target_expired(target: Area2D) -> void:
+	active_targets.erase(target)
+	MathProblemManager.unregister_active_problem(target.get_problem_id())
+	target_expired.emit()
+	call_deferred("spawn_target")
