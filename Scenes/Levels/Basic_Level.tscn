@@ -86,7 +86,7 @@ offset_bottom = 643.0
 [node name="CenterContainer" type="CenterContainer" parent="HUD/GameOverPanel" unique_id=1376047203]
 layout_mode = 0
 offset_left = 396.0
-offset_top = 161.0
+offset_top = 194.0
 offset_right = 722.0
 offset_bottom = 400.0
 
@@ -101,6 +101,10 @@ text = "GAME OVER!"
 [node name="FinalScoreLabel" type="Label" parent="HUD/GameOverPanel/CenterContainer/VBoxContainer" unique_id=399277474]
 layout_mode = 2
 text = "Final Score: 0"
+
+[node name="RetryButton" type="Button" parent="HUD/GameOverPanel/CenterContainer/VBoxContainer" unique_id=2066212618]
+layout_mode = 2
+text = "Retry"
 
 [node name="MainMenuButton" type="Button" parent="HUD/GameOverPanel/CenterContainer/VBoxContainer" unique_id=885142541]
 layout_mode = 2

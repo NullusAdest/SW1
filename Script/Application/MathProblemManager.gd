@@ -72,7 +72,7 @@ func update_difficulty() -> int:
 		return difficulty
 	@warning_ignore_start("integer_division")
 	var elapsed_steps := int((Time.get_ticks_msec() - _session_started_msec) / 30000)
-	var solved_steps := int(_solved_problems / 3)
+	var solved_steps := int(_solved_problems / 4)
 	@warning_ignore_restore("integer_division")
 	return mini(1 + elapsed_steps + solved_steps, DENOMINATORS_BY_DIFFICULTY.size())
 
@@ -84,7 +84,7 @@ func get_elapsed_seconds() -> float:
 
 
 func get_target_lifetime() -> float:
-	return maxf(7.0, 15.0 - float(update_difficulty() - 1) * 1.5)
+	return maxf(7.0, 15.0 - float(update_difficulty() - 1) * 2)*2
 
 
 func register_active_problem(problem: Dictionary) -> void:

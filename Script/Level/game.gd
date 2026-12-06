@@ -17,6 +17,7 @@ var game_ended: bool = false
 @onready var final_score_label = $HUD/GameOverPanel/CenterContainer/VBoxContainer/FinalScoreLabel
 @onready var quit_button = $HUD/GameOverPanel/CenterContainer/VBoxContainer/QuitButton
 @onready var main_menu_button = $HUD/GameOverPanel/CenterContainer/VBoxContainer/MainMenuButton
+@onready var retry_button: Button = $HUD/GameOverPanel/CenterContainer/VBoxContainer/RetryButton
 
 
 func _ready() -> void:
@@ -26,17 +27,19 @@ func _ready() -> void:
 	end_game_button.pressed.connect(_on_end_game_pressed)
 	quit_button.pressed.connect(_on_quit_pressed)
 	main_menu_button.pressed.connect(_on_main_menu_pressed)
+	retry_button.pressed.connect(_on_retry_pressed)
 	game_over_panel.hide()
 	update_hud()
 
 func _on_target_popped(problem_difficulty: int, time_on_screen: float) -> void:
 	if game_ended:
 		return
-	score += int(
+	score += maxi(10, int(
 		10 * problem_difficulty
 		+ MathProblemManager.get_elapsed_seconds() / 30.0
-		+ time_on_screen
-	)
+		- time_on_screen
+		+ 30
+	))
 	print("Score: ", score)
 	update_hud()
 
@@ -93,6 +96,10 @@ func _on_main_menu_pressed() -> void:
 	get_tree().paused = false
 	get_tree().change_scene_to_file("res://Scenes/Main.tscn")
 
+func _on_retry_pressed() -> void:
+	get_tree().paused = false
+	get_tree().reload_current_scene()
+	
 func update_leaderboard():
 	ScoreTracker._load()
 	var scores = ScoreTracker.scores.high_scores
