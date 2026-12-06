@@ -141,7 +141,7 @@ func _sheet_xml(data: Array) -> String:
 func _text_cell(ref: String, text: String, style: int = 0) -> String:
 	return '<c r="%s" s="%d" t="inlineStr"><is><t>%s</t></is></c>' % [ref, style, text.xml_escape()]
 
-func _zip_add(zip: ZIPPacker, name: String, content: String) -> void:
-	zip.start_file(name)
+func _zip_add(zip: ZIPPacker, _name: String, content: String) -> void:
+	zip.start_file(_name)
 	zip.write_file(content.to_utf8_buffer())
 	zip.close_file()

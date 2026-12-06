@@ -1,16 +1,18 @@
 [gd_scene format=3 uid="uid://hq63rtu3jcgc"]
 
 [ext_resource type="Script" uid="uid://c00t6482bkmt" path="res://Script/Objects/Orb.gd" id="1_ckluq"]
+[ext_resource type="Texture2D" uid="uid://bbaj71g1x3tts" path="res://Sprites/small_target.png" id="2_js3fy"]
 [ext_resource type="Script" uid="uid://dukgyomhtl1l6" path="res://Script/Objects/progress_bar.gd" id="2_uxdfn"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_h0jfm"]
-radius = 84.0
+radius = 53.15073
 
 [node name="Orb" type="Area2D" unique_id=979706664]
 script = ExtResource("1_ckluq")
 lifetime = 10.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=831225881]
+texture = ExtResource("2_js3fy")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=257431681]
 shape = SubResource("CircleShape2D_h0jfm")
@@ -33,6 +35,7 @@ offset_right = 91.0
 offset_bottom = -66.0
 theme_override_font_sizes/font_size = 10
 max_value = 1.0
+show_percentage = false
 script = ExtResource("2_uxdfn")
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

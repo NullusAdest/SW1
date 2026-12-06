@@ -70,8 +70,10 @@ func generate_problem() -> Dictionary:
 func get_current_difficulty() -> int:
 	if _session_started_msec == 0:
 		return difficulty
+	@warning_ignore_start("integer_division")
 	var elapsed_steps := int((Time.get_ticks_msec() - _session_started_msec) / 30000)
 	var solved_steps := int(_solved_problems / 3)
+	@warning_ignore_restore("integer_division")
 	return mini(1 + elapsed_steps + solved_steps, DENOMINATORS_BY_DIFFICULTY.size())
 
 
@@ -112,6 +114,7 @@ func _reduce_fraction(numerator: int, denominator: int) -> Array[int]:
 	if numerator == 0:
 		return [0, 1]
 	var divisor := _greatest_common_divisor(absi(numerator), denominator)
+	@warning_ignore("integer_division")
 	return [int(numerator / divisor), int(denominator / divisor)]
 
 

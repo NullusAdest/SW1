@@ -39,6 +39,10 @@ func reload_orb() -> void:
 
 
 func _on_active_problems_changed() -> void:
+	# Prevents deletion of projectiles that solve present problems
+	for problem in MathProblemManager._active_problems:
+		if problem["answer"] == current_problem["answer"]:
+			return
 	reload_orb()
 
 func _unhandled_input(event: InputEvent) -> void:

@@ -71,8 +71,6 @@ func game_over() -> void:
 	print("GAME OVER!")
 	orb_spawner.set_process(false)
 	orb_spawner.set_physics_process(false)
-	if orb_spawner.spawn_timer:
-		orb_spawner.spawn_timer.stop()
 	update_leaderboard()
 	game_over_label.text = "GAME OVER!"
 	final_score_label.text = "Final Score: " + str(score)

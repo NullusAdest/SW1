@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dv5csjo74thiy"]
 
 [ext_resource type="Script" uid="uid://blem0a3v1ofor" path="res://Script/Objects/Projectile.gd" id="1_dgpv5"]
+[ext_resource type="Texture2D" uid="uid://t4fafjx21i5r" path="res://Sprites/Ball_sprite.png" id="2_008gt"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_h0jfm"]
 radius = 60.033325
@@ -9,6 +10,7 @@ radius = 60.033325
 script = ExtResource("1_dgpv5")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1574027373]
+texture = ExtResource("2_008gt")
 
 [node name="Label" type="Label" parent="." unique_id=9996746]
 offset_right = 40.0

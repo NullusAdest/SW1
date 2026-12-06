@@ -6,7 +6,6 @@ const SPAWN_ANGLES = [210.0, 240.0, 270.0, 300.0, 330.0]
 @export var orb_scene: PackedScene
 @export var orb_textures: Array[Texture2D]
 
-@export var spawn_interval: float = 3.0
 @export var max_orbs: int = 3
 
 signal orb_popped(problem_difficulty: int, time_on_screen: float)
@@ -14,28 +13,17 @@ signal orb_failed_pop
 signal orb_expired
 
 var active_orbs: Array = []
-var spawn_timer: Timer
 
 
 func _ready() -> void:
 	randomize()
 	MathProblemManager.start_session()
 
-	spawn_timer = Timer.new()
-	spawn_timer.wait_time = spawn_interval
-	spawn_timer.timeout.connect(_on_spawn_timer_timeout)
-	add_child(spawn_timer)
-
 	for index in range(max_orbs):
 		spawn_orb()
-	spawn_timer.start()
 
 
-func _on_spawn_timer_timeout() -> void:
-	if active_orbs.size() >= max_orbs:
-		return
 
-	spawn_orb()
 
 
 func spawn_orb() -> void:
@@ -53,9 +41,7 @@ func spawn_orb() -> void:
 	orb.lifetime = MathProblemManager.get_target_lifetime()
 	orb.position = available_positions[0]
 	add_child(orb)
-
-	var texture_index = randi_range(0, orb_textures.size() - 1)
-	orb.setup(problem, orb_textures[texture_index])
+	orb.setup(problem)
 
 	active_orbs.append(orb)
 	MathProblemManager.register_active_problem(problem)
@@ -74,25 +60,25 @@ func _get_available_spawn_positions() -> Array[Vector2]:
 	var arc_apex := arc_center + Vector2.UP * arc_radius
 
 	for angle in SPAWN_ANGLES:
-		var position = arc_center + Vector2.RIGHT.rotated(deg_to_rad(angle)) * arc_radius
-		if _is_position_clear(position):
-			available_positions.append(position)
+		var _position = arc_center + Vector2.RIGHT.rotated(deg_to_rad(angle)) * arc_radius
+		if _is_position_clear(_position):
+			available_positions.append(_position)
 
 	var elevated_edge_positions = [
 		Vector2(viewport_size.x * 0.12, viewport_size.y * 0.28),
 		Vector2(viewport_size.x * 0.88, viewport_size.y * 0.28)
 	]
-	for position in elevated_edge_positions:
-		if _is_position_clear(position) and _is_path_clear(arc_apex, position):
-			available_positions.append(position)
+	for _position in elevated_edge_positions:
+		if _is_position_clear(_position) and _is_path_clear(arc_apex, _position):
+			available_positions.append(_position)
 
 	available_positions.shuffle()
 	return available_positions
 
 
-func _is_position_clear(position: Vector2) -> bool:
+func _is_position_clear(_position: Vector2) -> bool:
 	for orb in active_orbs:
-		if orb.position.distance_to(position) < MIN_ORB_DISTANCE:
+		if orb.position.distance_to(_position) < MIN_ORB_DISTANCE:
 			return false
 	return true
 

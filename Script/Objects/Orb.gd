@@ -28,11 +28,10 @@ func _ready() -> void:
 	label.add_theme_font_size_override("font_size", 20)
 
 
-func setup(problem: Dictionary, texture: Texture2D) -> void:
+func setup(problem: Dictionary) -> void:
 	problem_id = problem["id"]
 	answer_key = problem["answer_key"]
 	problem_difficulty = problem["difficulty"]
-	sprite.texture = texture
 	label.text = problem["question"]
 
 
